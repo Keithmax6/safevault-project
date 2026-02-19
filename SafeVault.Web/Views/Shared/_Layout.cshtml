@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — SafeVault</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="/">🔐 SafeVault</a>
+    <nav>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <span class="user-info">👤 @User.Identity.Name</span>
+            <a href="/">My Notes</a>
+            <form method="post" action="/Account/Logout" style="display:inline">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-nav">Logout</button>
+            </form>
+        }
+        else
+        {
+            <a href="/Account/Login">Login</a>
+            <a href="/Account/Register">Register</a>
+        }
+    </nav>
+</header>
+
+<main class="container">
+    @RenderBody()
+</main>
+
+<footer>
+    <p>SafeVault &copy; 2025 — Secured with parameterized queries &amp; XSS sanitization</p>
+</footer>
+</body>
+</html>

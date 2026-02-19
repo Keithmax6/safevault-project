@@ -1,0 +1,31 @@
+@* ── Create Note ── *@
+@model SafeVault.Web.Models.NoteViewModel
+@{ ViewData["Title"] = "New Note"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="form-card">
+    <h2>📝 New Secure Note</h2>
+    <p class="info-banner">⚠️ HTML content will be sanitized before saving (XSS protection active).</p>
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="alert-error"></div>
+
+        <div class="form-group">
+            <label asp-for="Title">Title</label>
+            <input asp-for="Title" placeholder="Note title" />
+            <span asp-validation-for="Title" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Content">Content</label>
+            <textarea asp-for="Content" rows="8" placeholder="Your note content..."></textarea>
+            <span asp-validation-for="Content" class="field-error"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Note</button>
+            <a href="/" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

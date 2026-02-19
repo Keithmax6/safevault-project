@@ -1,0 +1,17 @@
+@* ── Note Details ── *@
+@model SafeVault.Web.Models.VaultNote
+@{ ViewData["Title"] = Model.Title; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="form-card">
+    <h2>@Model.Title</h2>  @* ✅ Razor HTML-encodes the title *@
+    <p class="note-date">Created: @Model.CreatedAt.ToString("MMMM dd, yyyy HH:mm")</p>
+    <hr />
+
+    @* ✅ SECURE: @Html.Raw is safe here because content was sanitized by HtmlSanitizer before storage *@
+    <div class="note-content">@Html.Raw(Model.Content)</div>
+
+    <div class="form-actions" style="margin-top:2rem">
+        <a href="/Home/Edit/@Model.Id" class="btn btn-secondary">Edit</a>
+        <a href="/" class="btn btn-secondary">Back</a>
+    </div>
+</div>
